@@ -64,6 +64,24 @@ const htmlURL = "https://cdn.jsdelivr.net/gh/sapphire-games12/zones@main/html";
 
 let allGames: Game[] = [];
 
+const addGameBaseUrl = (html: string, gameUrl: string) => {
+  const base = document.createElement('base');
+  base.href = new URL('.', gameUrl).href;
+  const baseTag = base.outerHTML;
+  const headTag = /<head\b[^>]*>/i;
+
+  if (headTag.test(html)) {
+    return html.replace(headTag, openingTag => `${openingTag}${baseTag}`);
+  }
+
+  const doctypeTag = /<!doctype\b[^>]*>/i;
+  if (doctypeTag.test(html)) {
+    return html.replace(doctypeTag, doctype => `${doctype}<head>${baseTag}</head>`);
+  }
+
+  return `<head>${baseTag}</head>${html}`;
+};
+
 const fullscreenGame = () => {
   if (!gameFrame.value) return;
   
@@ -95,7 +113,7 @@ const openInNewWindow = () => {
     .then(html => {
       if (newWindow) {
         newWindow.document.open();
-        newWindow.document.write(html);
+        newWindow.document.write(addGameBaseUrl(html, url));
         newWindow.document.close();
       }
     })
@@ -110,7 +128,7 @@ const downloadGame = () => {
   fetch(url + "?t=" + Date.now())
     .then(res => res.text())
     .then(text => {
-      const blob = new Blob([text], { type: "text/html;charset=utf-8" });
+      const blob = new Blob([addGameBaseUrl(text, url)], { type: "text/html;charset=utf-8" });
       const downloadUrl = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = downloadUrl;
@@ -187,7 +205,7 @@ const loadGameInFrame = async (game: Game) => {
     // Write HTML to iframe
     if (gameFrame.value.contentDocument) {
       gameFrame.value.contentDocument.open();
-      gameFrame.value.contentDocument.write(html);
+      gameFrame.value.contentDocument.write(addGameBaseUrl(html, url));
       gameFrame.value.contentDocument.close();
     }
 
