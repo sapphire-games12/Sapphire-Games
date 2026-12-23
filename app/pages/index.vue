@@ -64,9 +64,9 @@ const searchQuery = ref('');
 const sortBy = ref<'name' | 'id' | 'popular'>('popular');
 const popularityData = ref<Record<number, number>>({});
 
-const zonesURL = "https://cdn.jsdelivr.net/gh/sapphire-games12/zones@main/zones.json?t=" + Date.now();
-const coverURL = "https://cdn.jsdelivr.net/gh/sapphire-games12/zones@main/covers";
-const htmlURL = "https://cdn.jsdelivr.net/gh/sapphire-games12/zones@main/html";
+const zonesURL = "https://cdn.jsdelivr.net/gh/turbotoad12/sapphire-assets@main/zones.json?t=" + Date.now();
+const coverURL = "https://cdn.jsdelivr.net/gh/turbotoad12/sapphire-covers@main";
+const htmlURL = "https://cdn.jsdelivr.net/gh/turbotoad12/sapphire-html@main";
 
 const filteredGames = computed(() => {
   let filtered = games.value.filter(game =>
@@ -93,7 +93,7 @@ const sortGames = () => {
 
 const fetchPopularity = async () => {
   try {
-    const response = await fetch("https://data.jsdelivr.com/v1/stats/packages/gh/sapphire-games12/zones@main/files?period=year");
+    const response = await fetch("https://data.jsdelivr.com/v1/stats/packages/gh/turbotoad12/sapphire-html@main/files?period=year");
     const data = await response.json();
     const map: Record<number, number> = {};
     data.forEach((file: any) => {
