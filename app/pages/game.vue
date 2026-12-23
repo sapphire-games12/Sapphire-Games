@@ -58,9 +58,9 @@ const gameAuthor = ref('');
 const gameAuthorLink = ref('');
 const currentGame = ref<Game | null>(null);
 
-const zonesURL = "https://cdn.jsdelivr.net/gh/gn-math/assets@main/zones.json?t=" + Date.now();
-const coverURL = "https://cdn.jsdelivr.net/gh/gn-math/covers@main";
-const htmlURL = "https://cdn.jsdelivr.net/gh/gn-math/html@main";
+const zonesURL = "https://cdn.jsdelivr.net/gh/turbotoad12/sapphire-assets@main/zones.json?t=" + Date.now();
+const coverURL = "https://cdn.jsdelivr.net/gh/turbotoad12/sapphire-covers@main";
+const htmlURL = "https://cdn.jsdelivr.net/gh/turbotoad12/sapphire-html@main";
 
 let allGames: Game[] = [];
 
